@@ -1,0 +1,54 @@
+﻿@model IEnumerable<DotNetAppSqlDb.Models.EmpruntVue>
+
+@{
+    ViewBag.Title = "Détails";
+}
+
+<h2>Emprunts de</h2>
+<h2>@ViewBag.Prenom @ViewBag.Nom</h2>
+
+<table class="table">
+    <tr>
+        <th>
+            Titre - Livre
+        </th>
+        <th>
+            Date à Rendre
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TitreLivre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateLimite)
+            </td>
+            <td>
+                @Html.ActionLink("Supprimer", "Delete", "Emprunts", new { id = item.ID }, new { }) |
+                @Html.ActionLink("Modifier la date", "Edit", "Emprunts", new { id = item.ID }, new { })
+            </td>
+        </tr>
+    }
+
+</table>
+
+@if (Model.Count() == 0)
+{
+    <h3>Aucun résultat</h3>
+}
+else
+{
+    <a href='@Url.Action("DeleteUserEmprunts", new { id = ViewBag.UserID })' class="btn btn-danger">
+        Supprimer tous les emprunts
+    </a>
+}
+
+<div>
+    <hr />
+    @Html.ActionLink("Retourner à la liste", "Index")
+</div>
+

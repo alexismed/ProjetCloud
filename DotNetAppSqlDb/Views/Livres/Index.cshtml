@@ -1,0 +1,62 @@
+﻿@model IEnumerable<DotNetAppSqlDb.Models.Livre>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Livres</h2>
+
+<p>
+    <a href='@Url.Action("Create")' class="btn btn-primary">Créer un Nouveau</a>
+    <a href='@Url.Action("Search")' class="btn btn-primary">Rechercher un livre</a>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Titre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Auteur)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Genre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AnneePublication)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Auteur)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Genre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AnneePublication)
+            </td>
+            <td>
+                @Html.ActionLink("Modifier", "Edit", new { id = item.ID }) |
+                @Html.ActionLink("Supprimer", "Delete", new { id = item.ID }) |
+                @if (item.Disponible)
+                {
+                    @Html.ActionLink("Emprunter", "Create", "Emprunts", new { id = item.ID }, new { });
+                }
+                else
+                {
+                    <span>Pas Disponible</span>
+                }
+
+
+            </td>
+        </tr>
+        }
+
+            </table>

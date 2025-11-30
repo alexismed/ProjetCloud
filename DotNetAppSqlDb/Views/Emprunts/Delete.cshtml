@@ -1,0 +1,47 @@
+﻿@model DotNetAppSqlDb.Models.EmpruntVue
+
+@{
+    ViewBag.Title = "Supprimer";
+}
+
+<h2>Supprimer</h2>
+
+<h3>Êtes-vous sûr de vouloir supprimer ?</h3>
+<div>
+    <h4>Emprunt</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Titre - Livre
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TitreLivre)
+        </dd>
+
+        <dt>
+            Nom - Utilisateur
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NomUtilisateur)
+        </dd>
+
+        <dt>
+            Prénom - Utilisateur
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PrenomUtilisateur)
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Supprimer" class="btn btn-default" /> |
+            @Html.ActionLink("Retourner à la liste", "Index")
+        </div>
+    }
+</div>
